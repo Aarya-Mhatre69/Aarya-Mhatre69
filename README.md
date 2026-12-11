@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.jpg" alt="Aarya Mhatre, Computer Engineer" width="100%">
+<img src="assets/header.jpg?v=2" alt="Aarya Mhatre, Computer Engineer" width="100%">
 
 <br>
 
@@ -21,7 +21,7 @@
 
 B.Tech Computer Engineering (AI/ML Honours) student building AI-powered systems and full-stack apps end to end. A browser WebAR financial chatbot across 15+ Indic languages at 94% language-detection accuracy, a vehicle-analytics pipeline at 92%+ detection accuracy, two GIS platforms for Maharashtra's gas network, and 20 public repos, 5 of them live in the browser. Currently exploring agents, MCP servers and local-first AI.
 
-<img src="assets/about-mac.svg" alt="A macOS window showing aarya.ts: based in Navi Mumbai on the Uran coast, building 3D flood simulations, civic-tech for Maharashtra government documents and ML that shows its evidence, exploring agents, MCP servers and local-first AI, speaking English, Marathi, Hindi, TypeScript and Python, fuelled by chai." width="100%">
+<img src="assets/about-mac.svg?v=2" alt="A macOS window showing aarya.ts: based in Navi Mumbai on the Uran coast, building 3D flood simulations, civic-tech for Maharashtra government documents and ML that shows its evidence, exploring agents, MCP servers and local-first AI, speaking English, Marathi, Hindi, TypeScript and Python, fuelled by chai." width="100%">
 
 <details>
 <summary>plain-text version</summary>
@@ -59,20 +59,20 @@ const aarya = {
 
 <table>
 <tr>
-<td><a href="https://github.com/Aarya-Mhatre69/CityFloodSimulation"><img src="assets/card_flood.svg" alt="CityFloodSimulation: a 3D twin of Navi Mumbai that floods for real" width="100%"></a></td>
-<td><a href="https://github.com/Aarya-Mhatre69/AfterShock"><img src="assets/card_aftershock.svg" alt="AfterShock: build a procedural coastal city, break it with 18 disasters, then defend it" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/CityFloodSimulation"><img src="assets/card_flood.svg?v=2" alt="CityFloodSimulation: a 3D twin of Navi Mumbai that floods for real" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/AfterShock"><img src="assets/card_aftershock.svg?v=2" alt="AfterShock: build a procedural coastal city, break it with 18 disasters, then defend it" width="100%"></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/Aarya-Mhatre69/Flood-sense"><img src="assets/card_floodsense.svg" alt="Flood-sense: neural surrogate for the EPA SWMM drainage model" width="100%"></a></td>
-<td><a href="https://github.com/Aarya-Mhatre69/indic-normalize"><img src="assets/card_nirnay.svg" alt="Nirnay and indic-normalize: Maharashtra Government Resolutions as checkable data" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/Flood-sense"><img src="assets/card_floodsense.svg?v=2" alt="Flood-sense: neural surrogate for the EPA SWMM drainage model" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/indic-normalize"><img src="assets/card_nirnay.svg?v=2" alt="Nirnay and indic-normalize: Maharashtra Government Resolutions as checkable data" width="100%"></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/Aarya-Mhatre69/kinara"><img src="assets/card_kinara.svg" alt="Kinara: a calm, living 3D day on the Uran coast" width="100%"></a></td>
-<td><a href="https://github.com/Aarya-Mhatre69/roadsentinel"><img src="assets/card_roadsentinel.svg" alt="RoadSentinel: Indian number-plate recognition from traffic video" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/kinara"><img src="assets/card_kinara.svg?v=2" alt="Kinara: a calm, living 3D day on the Uran coast" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/roadsentinel"><img src="assets/card_roadsentinel.svg?v=2" alt="RoadSentinel: Indian number-plate recognition from traffic video" width="100%"></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/Aarya-Mhatre69/Echo"><img src="assets/card_echo.svg" alt="Echo: a private voice assistant with a memory you can watch grow in 3D" width="100%"></a></td>
-<td><a href="https://github.com/Aarya-Mhatre69/india-markets-mcp"><img src="assets/card_markets.svg" alt="india-markets-mcp: an MCP server for NSE and BSE" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/Echo"><img src="assets/card_echo.svg?v=2" alt="Echo: a private voice assistant with a memory you can watch grow in 3D" width="100%"></a></td>
+<td><a href="https://github.com/Aarya-Mhatre69/india-markets-mcp"><img src="assets/card_markets.svg?v=2" alt="india-markets-mcp: an MCP server for NSE and BSE" width="100%"></a></td>
 </tr>
 </table>
 
@@ -103,12 +103,12 @@ First Prize, poster presentation (AY 2025–26) · Smart India Hackathon partici
 
 <table>
 <tr>
-<td><img src="assets/stats.svg" alt="GitHub stats: contributions, repositories, commits, pull requests, issues and followers" width="100%"></td>
-<td><img src="assets/langs.svg" alt="Most used languages across public repositories" width="100%"></td>
+<td><img src="assets/stats.svg?v=2" alt="GitHub stats: contributions, repositories, commits, pull requests, issues and followers" width="100%"></td>
+<td><img src="assets/langs.svg?v=2" alt="Most used languages across public repositories" width="100%"></td>
 </tr>
 </table>
 
-<img src="assets/activity.svg" alt="Contribution activity for the last year, drawn as an isometric 3D bar chart with total, busiest day and streaks" width="100%">
+<img src="assets/activity.svg?v=2" alt="Contribution activity for the last year, drawn as an isometric 3D bar chart with total, busiest day and streaks" width="100%">
 
 <sub>all three refresh every 12 hours through a small <a href="scripts/stats.py">stats script</a> and a <a href=".github/workflows/profile-stats.yml">GitHub Action</a>. no third-party widget servers.</sub>
 
@@ -119,7 +119,7 @@ First Prize, poster presentation (AY 2025–26) · Smart India Hackathon partici
 > theaaryamhate@gmail.com · linkedin.com/in/aarya-mhatre-3b98a7289 · instagram.com/aarya_mhatre69
 ```
 
-<a href="https://github.com/Aarya-Mhatre69"><img src="assets/footer.svg" alt="Let's build something worth simulating. Open to collaborations in geospatial, civic-tech and ML that shows its work." width="100%"></a>
+<a href="https://github.com/Aarya-Mhatre69"><img src="assets/footer.svg?v=2" alt="Let's build something worth simulating. Open to collaborations in geospatial, civic-tech and ML that shows its work." width="100%"></a>
 
 <div align="center">
 <sub>B.Tech Computer Engineering · AI/ML Honours · Fr. C. Rodrigues Institute of Technology, Vashi</sub>
