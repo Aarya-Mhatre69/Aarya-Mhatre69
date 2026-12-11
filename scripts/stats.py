@@ -19,11 +19,26 @@ OUT = os.path.join(ROOT, "assets")
 SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace"
 
-# light theme
-BG, BORDER, HEAD = "#ffffff", "#d0d7de", "#f6f8fa"
-INK, MUTED, FAINT = "#1f2328", "#656d76", "#8c959f"
-GREEN_TXT = "#1e6823"
-RAMP = ["#ebedf0", "#d6e685", "#8cc665", "#44a340", "#1e6823"]
+THEMES = {
+    "light": dict(suf="", BG="#ffffff", BORDER="#d0d7de", HEAD="#f6f8fa", INK="#1f2328", MUTED="#656d76", FAINT="#8c959f", GREEN_TXT="#1e6823", WHITE="#ffffff",
+                  RAMP=["#ebedf0", "#d6e685", "#8cc665", "#44a340", "#1e6823"], A1="#6d28d9", A2="#0e7490",
+                  NUM=["#0e7490", "#6d28d9", "#15803d", "#be185d", "#b45309", "#1d4ed8"], GLOW=".10", EDGE=0.6),
+    "dark": dict(suf="-dark", BG="#231f1d", BORDER="#3a3430", HEAD="#2c2724", INK="#f5f5ea", MUTED="#b8b2a7", FAINT="#8a847a", GREEN_TXT="#a9d6a0", WHITE="#231f1d",
+                 RAMP=["#322d2a", "#35523a", "#4c7a50", "#79a96d", "#b6dc8a"], A1="#e0a55c", A2="#8ec5e6",
+                 NUM=["#8ec5e6", "#e0a55c", "#a9d6a0", "#e58f7b", "#e8d08a", "#a0bbce"], GLOW=".14", EDGE=0.5),
+}
+BG = BORDER = HEAD = INK = MUTED = FAINT = GREEN_TXT = RAMP = None
+SUF = ""
+TH = THEMES["light"]
+
+
+def set_theme(name):
+    global BG, BORDER, HEAD, INK, MUTED, FAINT, GREEN_TXT, RAMP, SUF, TH
+    TH = THEMES[name]
+    BG, BORDER, HEAD, INK, MUTED, FAINT, GREEN_TXT, RAMP, SUF = (TH[k] for k in ("BG", "BORDER", "HEAD", "INK", "MUTED", "FAINT", "GREEN_TXT", "RAMP", "suf"))
+
+
+set_theme("light")
 
 QUERY = """
 query($login: String!) {
@@ -70,12 +85,12 @@ def fetch():
 def write(name, w, h, body, title):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(title)}">'
            f"<title>{html.escape(title)}</title>{body}</svg>")
-    with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
+    with open(os.path.join(OUT, name.replace(".svg", SUF + ".svg")), "w", encoding="utf-8") as fh:
         fh.write(svg)
 
 
 def frame(w, h, accent):
-    return (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".10"/><stop offset=".55" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>'
+    return (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="{TH['GLOW']}"/><stop offset=".55" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>'
             f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="14" fill="{BG}" stroke="{BORDER}"/><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="13" fill="url(#g)"/>')
 
 
@@ -87,15 +102,15 @@ def stats_svg(u):
     cc = u["contributionsCollection"]
     repos = u["repositories"]
     items = [
-        (cc["contributionCalendar"]["totalContributions"], "contributions, last year", "#0e7490"),
-        (repos["totalCount"], "public repositories", "#6d28d9"),
-        (cc["totalCommitContributions"], "commits", "#15803d"),
-        (cc["totalPullRequestContributions"], "pull requests", "#be185d"),
-        (cc["totalIssueContributions"], "issues opened", "#b45309"),
-        (u["followers"]["totalCount"], "followers", "#1d4ed8"),
+        (cc["contributionCalendar"]["totalContributions"], "contributions, last year", TH["NUM"][0]),
+        (repos["totalCount"], "public repositories", TH["NUM"][1]),
+        (cc["totalCommitContributions"], "commits", TH["NUM"][2]),
+        (cc["totalPullRequestContributions"], "pull requests", TH["NUM"][3]),
+        (cc["totalIssueContributions"], "issues opened", TH["NUM"][4]),
+        (u["followers"]["totalCount"], "followers", TH["NUM"][5]),
     ]
     w, h = 440, 196
-    b = [frame(w, h, "#6d28d9"), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="1">GITHUB AT A GLANCE</text>']
+    b = [frame(w, h, TH["A1"]), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="{TH["A1"]}" letter-spacing="1">GITHUB AT A GLANCE</text>']
     for i, (n, label, c) in enumerate(items):
         x, y = 24 + (i % 3) * 138, 78 + (i // 3) * 58
         b.append(f'<text x="{x}" y="{y}" font-family="{SANS}" font-size="30" font-weight="800" fill="{c}">{fmt(n)}</text>'
@@ -115,9 +130,9 @@ def langs_svg(u):
     rest = sum(v[0] for _, v in ranked[6:])
     total = sum(v[0] for _, v in ranked) or 1
     if rest:
-        top.append(("Other", [rest, "#b6bccd"]))
+        top.append(("Other", [rest, FAINT]))
     w, h = 440, 196
-    b = [frame(w, h, "#0e7490"), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#0e7490" letter-spacing="1">MOST USED LANGUAGES</text>',
+    b = [frame(w, h, TH["A2"]), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="{TH["A2"]}" letter-spacing="1">MOST USED LANGUAGES</text>',
          '<clipPath id="bar"><rect x="24" y="48" width="392" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">']
     x = 24.0
     for name, (size, color) in top:
@@ -135,6 +150,8 @@ def langs_svg(u):
 
 # ---------------------------------------------------------------- isometric chart
 def shade(hexcol, k):
+    if TH["suf"]:  # dark: darken the sides a little less so they stay readable
+        k = 1 - (1 - k) * 0.8
     r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
     return "#%02x%02x%02x" % (int(r * k), int(g * k), int(b * k))
 
@@ -200,7 +217,7 @@ def activity_svg(u):
     for _, wi, v_, c, dstr in cells:
         c0, c1, c2, c3 = pt(wi, v_), pt(wi + 1, v_), pt(wi + 1, v_ + 1), pt(wi, v_ + 1)
         if c == 0:
-            shapes.append(poly([c0, c1, c2, c3], RAMP[0], "#ffffff"))
+            shapes.append(poly([c0, c1, c2, c3], RAMP[0], BG))
             continue
         lvl = min(4, 1 + int(3 * (c - 1) / max(mx - 1, 1)))
         hgt = 4 + 70 * (c / mx) ** 0.85
@@ -255,7 +272,9 @@ def activity_svg(u):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     user = fetch()
-    stats_svg(user)
-    langs_svg(user)
-    activity_svg(user)
-    print("wrote stats.svg, langs.svg, activity.svg for", LOGIN)
+    for theme in ("light", "dark"):
+        set_theme(theme)
+        stats_svg(user)
+        langs_svg(user)
+        activity_svg(user)
+    print("wrote stats, langs and activity (light + dark) for", LOGIN)
