@@ -1,6 +1,6 @@
-"""Generates assets/stats.svg, assets/langs.svg and assets/activity.svg from the
-GitHub GraphQL API. Standard library only, so it runs anywhere (GitHub Actions
-included).
+"""Generates assets/stats.svg, assets/langs.svg and assets/activity.svg (an
+isometric 3D contribution chart) from the GitHub GraphQL API. Standard library
+only, so it runs anywhere, GitHub Actions included.
 
 Token: GITHUB_TOKEN env var, or the `gh` CLI if you are signed in locally.
 Run from the repo root:  python scripts/stats.py
@@ -16,8 +16,14 @@ import urllib.request
 LOGIN = os.environ.get("PROFILE_LOGIN", "Aarya-Mhatre69")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets")
-SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
+SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "'Cascadia Code', Consolas, 'SFMono-Regular', Menlo, monospace"
+
+# light theme
+BG, BORDER, HEAD = "#ffffff", "#d0d7de", "#f6f8fa"
+INK, MUTED, FAINT = "#1f2328", "#656d76", "#8c959f"
+GREEN_TXT = "#1e6823"
+RAMP = ["#ebedf0", "#d6e685", "#8cc665", "#44a340", "#1e6823"]
 
 QUERY = """
 query($login: String!) {
@@ -68,9 +74,9 @@ def write(name, w, h, body, title):
         fh.write(svg)
 
 
-def card_frame(w, h, accent="#8b5cf6"):
-    return (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".12"/><stop offset=".5" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>'
-            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="14" fill="#0f1224" stroke="#272b4d"/><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="13" fill="url(#g)"/>')
+def frame(w, h, accent):
+    return (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".10"/><stop offset=".55" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>'
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="14" fill="{BG}" stroke="{BORDER}"/><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="13" fill="url(#g)"/>')
 
 
 def fmt(n):
@@ -80,21 +86,20 @@ def fmt(n):
 def stats_svg(u):
     cc = u["contributionsCollection"]
     repos = u["repositories"]
-    stars = sum(n["stargazerCount"] for n in repos["nodes"])
     items = [
-        (cc["contributionCalendar"]["totalContributions"], "contributions, last year", "#22d3ee"),
-        (repos["totalCount"], "public repositories", "#a78bfa"),
-        (cc["totalCommitContributions"], "commits", "#34d399"),
-        (cc["totalPullRequestContributions"], "pull requests", "#f472b6"),
-        (cc["totalIssueContributions"], "issues opened", "#fbbf24"),
-        (u["followers"]["totalCount"], "followers", "#60a5fa"),
+        (cc["contributionCalendar"]["totalContributions"], "contributions, last year", "#0e7490"),
+        (repos["totalCount"], "public repositories", "#6d28d9"),
+        (cc["totalCommitContributions"], "commits", "#15803d"),
+        (cc["totalPullRequestContributions"], "pull requests", "#be185d"),
+        (cc["totalIssueContributions"], "issues opened", "#b45309"),
+        (u["followers"]["totalCount"], "followers", "#1d4ed8"),
     ]
     w, h = 440, 196
-    b = [card_frame(w, h), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#8b5cf6" letter-spacing="1">GITHUB AT A GLANCE</text>']
+    b = [frame(w, h, "#6d28d9"), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="1">GITHUB AT A GLANCE</text>']
     for i, (n, label, c) in enumerate(items):
-        x, y = 24 + (i % 3) * 138, 76 + (i // 3) * 58
+        x, y = 24 + (i % 3) * 138, 78 + (i // 3) * 58
         b.append(f'<text x="{x}" y="{y}" font-family="{SANS}" font-size="30" font-weight="800" fill="{c}">{fmt(n)}</text>'
-                 f'<text x="{x}" y="{y + 20}" font-family="{SANS}" font-size="11.5" fill="#8f98c9">{label}</text>')
+                 f'<text x="{x}" y="{y + 20}" font-family="{SANS}" font-size="11.5" fill="{MUTED}">{label}</text>')
     write("stats.svg", w, h, "".join(b), "GitHub stats for " + LOGIN)
 
 
@@ -110,9 +115,9 @@ def langs_svg(u):
     rest = sum(v[0] for _, v in ranked[6:])
     total = sum(v[0] for _, v in ranked) or 1
     if rest:
-        top.append(("Other", [rest, "#4b5280"]))
+        top.append(("Other", [rest, "#b6bccd"]))
     w, h = 440, 196
-    b = [card_frame(w, h, "#22d3ee"), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#22d3ee" letter-spacing="1">MOST USED LANGUAGES</text>',
+    b = [frame(w, h, "#0e7490"), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#0e7490" letter-spacing="1">MOST USED LANGUAGES</text>',
          '<clipPath id="bar"><rect x="24" y="48" width="392" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">']
     x = 24.0
     for name, (size, color) in top:
@@ -123,39 +128,128 @@ def langs_svg(u):
     for i, (name, (size, color)) in enumerate(top):
         cx, cy = 24 + (i % 2) * 200, 92 + (i // 2) * 26
         b.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{color}"/>'
-                 f'<text x="{cx + 18}" y="{cy}" font-family="{SANS}" font-size="13" fill="#e4e7ff">{html.escape(name)}</text>'
-                 f'<text x="{cx + 150}" y="{cy}" font-family="{MONO}" font-size="12" fill="#8f98c9" text-anchor="end">{100 * size / total:.1f}%</text>')
+                 f'<text x="{cx + 18}" y="{cy}" font-family="{SANS}" font-size="13" fill="{INK}">{html.escape(name)}</text>'
+                 f'<text x="{cx + 150}" y="{cy}" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">{100 * size / total:.1f}%</text>')
     write("langs.svg", w, h, "".join(b), "Most used languages for " + LOGIN)
+
+
+# ---------------------------------------------------------------- isometric chart
+def shade(hexcol, k):
+    r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % (int(r * k), int(g * k), int(b * k))
+
+
+def day_label(d):
+    return f"{d.strftime('%b')} {d.day}"
+
+
+def streaks(days):
+    best, best_rng, run, start = 0, None, 0, None
+    for i, (d, c) in enumerate(days):
+        if c > 0:
+            if run == 0:
+                start = d
+            run += 1
+            if run > best:
+                best, best_rng = run, (start, d)
+        else:
+            run = 0
+    i = len(days) - 1
+    if i >= 0 and days[i][1] == 0:
+        i -= 1
+    cur, cur_end = 0, None
+    if i >= 0 and days[i][1] > 0:
+        cur_end = days[i][0]
+    while i >= 0 and days[i][1] > 0:
+        cur += 1
+        cur_start = days[i][0]
+        i -= 1
+    cur_rng = (cur_start, cur_end) if cur else None
+    return best, best_rng, cur, cur_rng
 
 
 def activity_svg(u):
     cal = u["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"]
-    w, h = 1000, 200
-    cell, gap, x0, y0 = 14, 3, 56, 62
-    mx = max((d["contributionCount"] for wk in weeks for d in wk["contributionDays"]), default=1) or 1
-    ramp = ["#161a35", "#3b2f8a", "#6d3fd6", "#a855f7", "#e879f9"]
-    b = [card_frame(w, h), f'<text x="24" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="#e879f9" letter-spacing="1">CONTRIBUTION ACTIVITY</text>',
-         f'<text x="{w - 24}" y="34" font-family="{SANS}" font-size="13" fill="#c7d2fe" text-anchor="end">{cal["totalContributions"]} contributions in the last year</text>']
-    for i, name in enumerate(["Mon", "Wed", "Fri"]):
-        b.append(f'<text x="24" y="{y0 + (1 + i * 2) * (cell + gap) + 11}" font-family="{MONO}" font-size="10" fill="#6b73a8">{name}</text>')
-    last_month = None
+    days = [(dt.date.fromisoformat(d["date"]), d["contributionCount"]) for wk in weeks for d in wk["contributionDays"]]
+    days.sort()
+    mx = max(c for _, c in days) or 1
+    busiest = max(days, key=lambda t: t[1])
+    best, best_rng, cur, cur_rng = streaks(days)
+
+    w, h = 1000, 450
+    A, B = (11.6, 4.3), (-7.6, 6.1)       # screen vectors for one week step and one weekday step
+    ox, oy = 96, 118
+
+    def pt(u_, v_, lift=0.0):
+        return (ox + u_ * A[0] + v_ * B[0], oy + u_ * A[1] + v_ * B[1] - lift)
+
+    def poly(points, fill, stroke="none"):
+        pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width=".5" stroke-linejoin="round"/>'
+
+    cells = []
     for wi, wk in enumerate(weeks):
         for d in wk["contributionDays"]:
             date = dt.date.fromisoformat(d["date"])
-            c = d["contributionCount"]
-            lvl = 0 if c == 0 else min(4, 1 + int(3 * (c - 1) / max(mx - 1, 1)))
-            b.append(f'<rect x="{x0 + wi * (cell + gap)}" y="{y0 + date.weekday() * 0 + ((date.weekday() + 1) % 7) * (cell + gap)}" width="{cell}" height="{cell}" rx="3" fill="{ramp[lvl]}"><title>{d["date"]}: {c}</title></rect>')
-        first = dt.date.fromisoformat(wk["contributionDays"][0]["date"])
-        if first.month != last_month and wi < len(weeks) - 2:
-            b.append(f'<text x="{x0 + wi * (cell + gap)}" y="{y0 - 10}" font-family="{MONO}" font-size="10" fill="#6b73a8">{first.strftime("%b")}</text>')
-            last_month = first.month
-    lx = w - 24 - 5 * 17 - 70
-    b.append(f'<text x="{lx - 8}" y="{h - 14}" font-family="{MONO}" font-size="10" fill="#6b73a8" text-anchor="end">less</text>')
-    for i, c in enumerate(ramp):
-        b.append(f'<rect x="{lx + i * 17}" y="{h - 25}" width="13" height="13" rx="3" fill="{c}"/>')
-    b.append(f'<text x="{lx + 5 * 17 + 4}" y="{h - 14}" font-family="{MONO}" font-size="10" fill="#6b73a8">more</text>')
-    write("activity.svg", w, h, "".join(b), f"Contribution activity for {LOGIN}")
+            v_ = (date.weekday() + 1) % 7
+            cells.append((wi + v_, wi, v_, d["contributionCount"], d["date"]))
+    cells.sort()
+
+    shapes = []
+    for _, wi, v_, c, dstr in cells:
+        c0, c1, c2, c3 = pt(wi, v_), pt(wi + 1, v_), pt(wi + 1, v_ + 1), pt(wi, v_ + 1)
+        if c == 0:
+            shapes.append(poly([c0, c1, c2, c3], RAMP[0], "#ffffff"))
+            continue
+        lvl = min(4, 1 + int(3 * (c - 1) / max(mx - 1, 1)))
+        hgt = 4 + 70 * (c / mx) ** 0.85
+        top = [pt(wi, v_, hgt), pt(wi + 1, v_, hgt), pt(wi + 1, v_ + 1, hgt), pt(wi, v_ + 1, hgt)]
+        col = RAMP[lvl]
+        shapes.append(f"<g><title>{dstr}: {c}</title>"
+                      + poly([c3, c2, top[2], top[3]], shade(col, .86), shade(col, .7))
+                      + poly([c2, c1, top[1], top[2]], shade(col, .72), shade(col, .6))
+                      + poly(top, col, shade(col, .85)) + "</g>")
+
+    def t(x, y, s, size=12, fill=MUTED, weight="400", anchor="start", font=SANS):
+        return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{html.escape(str(s))}</text>'
+
+    rng_total = f"{days[0][0].strftime('%b')} {days[0][0].day}, {days[0][0].year} — {days[-1][0].strftime('%b')} {days[-1][0].day}, {days[-1][0].year}"
+    total = cal["totalContributions"]
+    b = [f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
+         f'<path d="M.5 10.5a10 10 0 0 1 10-10h{w - 21}a10 10 0 0 1 10 10V44H.5z" fill="{HEAD}"/><rect x=".5" y="44" width="{w - 1}" height="1" fill="{BORDER}"/>',
+         t(18, 29, f"{total:,} contributions in the last year", 15, INK, "600"),
+         "".join(shapes)]
+    # right-hand stats
+    sx = 690
+    b.append(t(sx, 82, "1 year total", 12.5, MUTED))
+    b.append(t(sx, 128, f"{total:,}", 50, GREEN_TXT, "800"))
+    nx = sx + len(f"{total:,}") * 28 + 14
+    b.append(t(nx, 108, "contributions", 15, INK, "500"))
+    b.append(t(nx, 126, rng_total, 11.5, FAINT))
+    b.append(t(sx, 176, "Busiest day", 12.5, MUTED))
+    b.append(t(sx, 222, f"{busiest[1]}", 50, GREEN_TXT, "800"))
+    nx2 = sx + len(str(busiest[1])) * 28 + 14
+    b.append(t(nx2, 202, "contributions", 15, INK, "500"))
+    b.append(t(nx2, 220, day_label(busiest[0]), 11.5, FAINT))
+    # bottom-left streaks
+    b.append(t(24, 330, "Longest streak", 12.5, MUTED))
+    b.append(t(24, 376, f"{best}", 50, GREEN_TXT, "800"))
+    b.append(t(24 + len(str(best)) * 28 + 12, 376, "days", 15, INK, "500"))
+    if best_rng:
+        b.append(t(24, 396, f"{day_label(best_rng[0])} — {day_label(best_rng[1])}", 11.5, FAINT))
+    b.append(t(250, 330, "Current streak", 12.5, MUTED))
+    b.append(t(250, 376, f"{cur}", 50, GREEN_TXT, "800"))
+    b.append(t(250 + len(str(cur)) * 28 + 12, 376, "days", 15, INK, "500"))
+    if cur_rng:
+        b.append(t(250, 396, f"{day_label(cur_rng[0])} — {day_label(cur_rng[1])}", 11.5, FAINT))
+    # legend
+    lx = w - 24 - 5 * 18 - 80
+    b.append(t(lx - 8, h - 16, "Less", 11, FAINT, anchor="end"))
+    for i, c in enumerate(RAMP):
+        b.append(f'<rect x="{lx + i * 18}" y="{h - 27}" width="13" height="13" rx="2.5" fill="{c}"/>')
+    b.append(t(lx + 5 * 18 + 4, h - 16, "More", 11, FAINT))
+    write("activity.svg", w, h, "".join(b), f"{total} contributions in the last year, shown as an isometric 3D chart. Busiest day {busiest[1]}, longest streak {best} days, current streak {cur} days.")
 
 
 if __name__ == "__main__":
