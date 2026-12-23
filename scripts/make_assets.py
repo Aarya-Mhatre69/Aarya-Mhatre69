@@ -267,7 +267,7 @@ def about_mac():
         f = BOLD if i == 0 else REG
         out.append(P(f, label, 13, x, 19, T["menu_ink"]))
         x += f.width(label, 13) + 20
-    out.append(P(REG, "Fri 11 Dec  9:41 AM", 13, W - 16, 19, T["menu_ink"], "r"))
+    out.append(P(REG, "Wed 23 Dec  9:41 AM", 13, W - 16, 19, T["menu_ink"], "r"))
     out.append(f'<g fill="none" stroke="{T['menu_ink']}" stroke-width="1.5" stroke-linecap="round"><path d="M792 14a8 8 0 0 1 11 0M795 17a4 4 0 0 1 5 0"/><circle cx="797.5" cy="20" r=".8" fill="{T['menu_ink']}"/></g>')
     # window shadow + body
     out.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="12" fill="#000" filter="url(#sh)"/>'

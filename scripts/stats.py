@@ -252,12 +252,12 @@ def activity_svg(u):
     # bottom-left streaks
     b.append(t(24, 330, "Longest streak", 12.5, MUTED))
     b.append(t(24, 376, f"{best}", 50, GREEN_TXT, "800"))
-    b.append(t(24 + len(str(best)) * 28 + 12, 376, "days", 15, INK, "500"))
+    b.append(t(24 + len(str(best)) * 28 + 12, 376, "day" if best == 1 else "days", 15, INK, "500"))
     if best_rng:
         b.append(t(24, 396, f"{day_label(best_rng[0])} — {day_label(best_rng[1])}", 11.5, FAINT))
     b.append(t(250, 330, "Current streak", 12.5, MUTED))
     b.append(t(250, 376, f"{cur}", 50, GREEN_TXT, "800"))
-    b.append(t(250 + len(str(cur)) * 28 + 12, 376, "days", 15, INK, "500"))
+    b.append(t(250 + len(str(cur)) * 28 + 12, 376, "day" if cur == 1 else "days", 15, INK, "500"))
     if cur_rng:
         b.append(t(250, 396, f"{day_label(cur_rng[0])} — {day_label(cur_rng[1])}", 11.5, FAINT))
     # legend
