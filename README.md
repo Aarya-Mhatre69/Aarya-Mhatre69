@@ -6,7 +6,7 @@
 
 <p align="center">
 <a href="https://www.linkedin.com/in/aarya-mhatre-3b98a7289/"><img src="https://img.shields.io/badge/LinkedIn-3d342c?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:theaaryamhate@gmail.com"><img src="https://img.shields.io/badge/Gmail-3d342c?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
+<a href="mailto:theaaryamhatre@gmail.com"><img src="https://img.shields.io/badge/Gmail-3d342c?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
 <a href="https://www.instagram.com/aarya_mhatre69/"><img src="https://img.shields.io/badge/Instagram-3d342c?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
 <a href="#say-hi"><img src="https://img.shields.io/badge/open_to_SDE_·_ML_·_GIS-3d342c?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="open to SDE · ML · GIS"></a>
 </p>
@@ -68,6 +68,6 @@
 
 ## say hi
 
-<a href="mailto:theaaryamhate@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=4"><img src="assets/footer.svg?v=4" alt="Let's build something worth simulating." width="100%"></picture></a>
+<a href="mailto:theaaryamhatre@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=4"><img src="assets/footer.svg?v=4" alt="Let's build something worth simulating." width="100%"></picture></a>
 
 <p align="center"><sub>B.Tech Computer Engineering · AI/ML Honours · Fr. C. Rodrigues Institute of Technology, Vashi</sub></p>
