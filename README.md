@@ -65,14 +65,21 @@
 
 ## toolbox
 
-<table>
-<tr><td><b>Languages</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Crust%2Cc%2Chtml%2Ccss&theme=dark"><img src="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Crust%2Cc%2Chtml%2Ccss&theme=light" alt="py, ts, js, rust, c, html, css" width="308"></picture></td></tr>
-<tr><td><b>AI / ML</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=pytorch%2Ctensorflow%2Csklearn%2Copencv&theme=dark"><img src="https://skillicons.dev/icons?i=pytorch%2Ctensorflow%2Csklearn%2Copencv&theme=light" alt="pytorch, tensorflow, sklearn, opencv" width="176"></picture><br><sub>XGBoost · ONNX · Whisper · llama.cpp · LangChain · LangGraph · RAG · MCP · Streamlit</sub></td></tr>
-<tr><td><b>GIS &amp; 3D</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=threejs%2Cblender%2Cunity&theme=dark"><img src="https://skillicons.dev/icons?i=threejs%2Cblender%2Cunity&theme=light" alt="threejs, blender, unity" width="132"></picture><br><sub>Mapbox GL · MapLibre · Leaflet · OpenStreetMap · Overture · rasterio · Shapely · WebGL</sub></td></tr>
-<tr><td><b>Web &amp; apps</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cnextjs%2Cvite%2Ctailwind%2Cnodejs%2Cexpress%2Cfastapi%2Ctauri&theme=dark"><img src="https://skillicons.dev/icons?i=react%2Cnextjs%2Cvite%2Ctailwind%2Cnodejs%2Cexpress%2Cfastapi%2Ctauri&theme=light" alt="react, nextjs, vite, tailwind, nodejs, express, fastapi, tauri" width="352"></picture></td></tr>
-<tr><td><b>Data</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=mongodb%2Cpostgres%2Cmysql%2Csqlite%2Credis%2Csupabase%2Cfirebase&theme=dark"><img src="https://skillicons.dev/icons?i=mongodb%2Cpostgres%2Cmysql%2Csqlite%2Credis%2Csupabase%2Cfirebase&theme=light" alt="mongodb, postgres, mysql, sqlite, redis, supabase, firebase" width="308"></picture></td></tr>
-<tr><td><b>Ship it</b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker%2Clinux%2Cgit%2Cgithub%2Cgithubactions%2Cvercel%2Cfigma%2Cvscode&theme=dark"><img src="https://skillicons.dev/icons?i=docker%2Clinux%2Cgit%2Cgithub%2Cgithubactions%2Cvercel%2Cfigma%2Cvscode&theme=light" alt="docker, linux, git, github, githubactions, vercel, figma, vscode" width="352"></picture></td></tr>
-</table>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=py,ts,js,rust,c,html,css,pytorch,tensorflow,sklearn,opencv,threejs,blender,unity,react,nextjs,vite,tailwind,nodejs,express,fastapi,tauri,mongodb,postgres,mysql,sqlite,redis,supabase,firebase,docker,linux,git,github,githubactions,vercel,figma,vscode&perline=13" alt="Languages, AI and ML, 3D, web, data and developer tools">
+</p>
+<p align="center">
+  <img src="https://cdn.simpleicons.org/onnx/8b949e" height="36" alt="ONNX" title="ONNX">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/langchain/8b949e" height="36" alt="LangChain" title="LangChain">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/langgraph/8b949e" height="36" alt="LangGraph" title="LangGraph">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/modelcontextprotocol/8b949e" height="36" alt="MCP" title="MCP">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/streamlit" height="36" alt="Streamlit" title="Streamlit">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/mapbox/8b949e" height="36" alt="Mapbox" title="Mapbox">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/maplibre" height="36" alt="MapLibre" title="MapLibre">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/leaflet" height="36" alt="Leaflet" title="Leaflet">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/openstreetmap" height="36" alt="OpenStreetMap" title="OpenStreetMap">&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/webgl" height="36" alt="WebGL" title="WebGL">
+</p>
 
 ## the numbers
 
